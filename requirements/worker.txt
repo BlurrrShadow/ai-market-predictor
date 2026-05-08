@@ -1,0 +1,23 @@
+-r base.txt
+
+# ─── Task Queue ───────────────────────────────────────────────────────────────
+celery==5.4.0
+celery[redis]==5.4.0
+flower==2.0.1                   # Celery monitoring dashboard
+
+# ─── Scheduling ───────────────────────────────────────────────────────────────
+apscheduler==3.10.4
+
+# ─── Market Data ──────────────────────────────────────────────────────────────
+yfinance==1.2.0
+pandas-ta-openbb                
+ta==0.11.0
+
+# ─── ML Models ────────────────────────────────────────────────────────────────
+xgboost==2.0.3
+joblib==1.4.2
+
+# ─── Data Pipeline ────────────────────────────────────────────────────────────
+requests==2.32.2
+aiohttp==3.9.5                  # Async HTTP for fetchers
+scipy==1.13.0                   # Statistical utilities

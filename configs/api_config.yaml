@@ -1,0 +1,40 @@
+# API configuration
+
+app:
+  title: AI Market Predictor
+  version: 1.0.0
+  description: Predicts market direction using ML models
+  debug: false
+
+server:
+  host: 0.0.0.0
+  port: 8000
+  workers: 1
+  reload: false
+
+cors:
+  allow_origins:
+    - "*"
+  allow_methods:
+    - GET
+    - POST
+  allow_headers:
+    - "*"
+
+rate_limiting:
+  enabled: true
+  requests_per_minute: 60
+
+cache:
+  enabled: false
+  ttl_seconds: 300           # Cache predictions for 5 minutes
+
+prediction:
+  default_timeframe: today
+  available_timeframes:
+    - today
+    - weekly
+    - monthly
+    - quarterly
+    - yearly
+  confidence_threshold: 0.55  # Minimum confidence to return a signal

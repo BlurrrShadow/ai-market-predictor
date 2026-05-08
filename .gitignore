@@ -1,0 +1,100 @@
+# ─── Python ───────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+parts/
+var/
+sdist/
+develop-eggs/
+.installed.cfg
+lib/
+lib64/
+
+# ─── Virtual Environments ─────────────────────────────────────────────────────
+.venv/
+venv/
+env/
+ENV/
+.env.local
+
+# ─── Secrets ──────────────────────────────────────────────────────────────────
+.env
+*.pem
+*.key
+
+# ─── Data (large files) ───────────────────────────────────────────────────────
+data/raw/
+data/processed/
+data/features/
+data/datasets/
+
+# ─── Saved Models ─────────────────────────────────────────────────────────────
+models/saved/
+
+# ─── Logs ─────────────────────────────────────────────────────────────────────
+logs/
+*.log
+
+# ─── Database ─────────────────────────────────────────────────────────────────
+*.db
+*.sqlite
+*.sqlite3
+
+# ─── Jupyter ──────────────────────────────────────────────────────────────────
+.ipynb_checkpoints/
+*.ipynb
+
+# ─── IDEs ─────────────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ─── Docker ───────────────────────────────────────────────────────────────────
+docker/volumes/
+
+# ─── Testing ──────────────────────────────────────────────────────────────────
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Keep folder structure but ignore data files
+data/raw/*
+data/processed/*
+data/features/*
+data/datasets/*
+
+# But keep the .gitkeep files
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/features/.gitkeep
+!data/datasets/.gitkeep
+
+# Keep folder structure but ignore saved model files
+models/saved/today/*
+models/saved/weekly/*
+models/saved/monthly/*
+models/saved/quarterly/*
+models/saved/yearly/*
+
+# But keep the .gitkeep files
+!models/saved/today/.gitkeep
+!models/saved/weekly/.gitkeep
+!models/saved/monthly/.gitkeep
+!models/saved/quarterly/.gitkeep
+!models/saved/yearly/.gitkeep
+
+# Frontend
+node_modules/
+frontend/node_modules/
+frontend/dist/

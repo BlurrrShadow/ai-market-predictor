@@ -1,0 +1,24 @@
+-r base.txt
+
+# ─── API Framework ────────────────────────────────────────────────────────────
+fastapi==0.111.0
+uvicorn[standard]==0.29.0
+pydantic==2.7.1
+pydantic-settings==2.2.1
+python-multipart==0.0.9         # Form data support
+httpx==0.27.0                   # Async HTTP client
+
+# ─── Rate Limiting ────────────────────────────────────────────────────────────
+slowapi==0.1.9
+
+# ─── Market Data ──────────────────────────────────────────────────────────────
+yfinance==0.2.40
+pandas-ta-openbb                # Technical indicators (RSI, MACD etc.)
+ta==0.11.0                      # Fallback TA library
+
+# ─── ML Models ────────────────────────────────────────────────────────────────
+xgboost==2.0.3
+joblib==1.4.2
+
+# ─── Serialization ────────────────────────────────────────────────────────────
+orjson==3.10.3                  # Fast JSON for FastAPI responses

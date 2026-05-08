@@ -1,0 +1,54 @@
+# Model training and architecture configurations
+# Global settings for all prediction models
+
+training:
+  test_size: 0.2
+  validation_size: 0.1
+  random_state: 42
+  shuffle: false          # Time-series data should NEVER be shuffled
+
+# ─── Timeframe to Model Mapping ──────────────────────────────────────────────
+# Defines which architecture is used for each prediction horizon
+timeframe_model_map:
+  today:     xgboost
+  weekly:    lstm
+  monthly:   lstm
+  quarterly: lstm
+  yearly:    lstm
+
+# ─── Architecture Configurations ──────────────────────────────────────────────
+
+xgboost:
+  n_estimators: 800         # High enough to learn, low enough to avoid noise
+  max_depth: 4              # Shallow trees are more robust for Daily/Today data
+  learning_rate: 0.03       # Slower learning prevents over-fitting to news spikes
+  subsample: 0.7            # Randomly drop 30% of rows to force generalization
+  colsample_bytree: 0.7     # Randomly drop 30% of features per tree
+  early_stopping_rounds: 50
+  scale_pos_weight: 1.0
+
+lstm:
+  # ── LSTM Architecture ─────────────────────────────────────────────────────
+  hidden_size: 32         # Small brain = better generalization
+  num_layers: 1           # Simpler architecture
+  dropout: 0.5            # High dropout to fight memorization
+  
+  # ── Optimization ──────────────────────────────────────────────────────────
+  learning_rate: 0.0005
+  weight_decay: 0.001     # High regularization (Hedge fund grade)
+  batch_size: 128         # Smooth learning
+  epochs: 50
+  sequence_length: 20     # 1-month lookback
+
+transformer:
+  num_heads: 4
+  num_layers: 2
+  dim_feedforward: 128
+  dropout: 0.1
+  sequence_length: 60
+
+ensemble:
+  weights:
+    xgboost: 0.6
+    lstm: 0.4
+    transformer: 0.0

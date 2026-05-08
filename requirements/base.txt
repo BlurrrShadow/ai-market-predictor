@@ -1,0 +1,30 @@
+# ─── Core ─────────────────────────────────────────────────────────────────────
+python-dotenv==1.0.1
+pyyaml==6.0.2
+numpy
+pandas==2.2.2
+scikit-learn==1.4.2
+
+# ─── Database ─────────────────────────────────────────────────────────────────
+sqlalchemy==2.0.30
+alembic==1.13.1
+psycopg2-binary==2.9.9          # PostgreSQL driver
+
+# ─── Cache ────────────────────────────────────────────────────────────────────
+redis==5.0.4
+
+# ─── Logging ──────────────────────────────────────────────────────────────────
+loguru==0.7.2
+
+# ─── ML Models ────────────────────────────────────────────────────────────────
+lightgbm==4.3.0          # ← add here (same section as xgboost)
+
+# ─── Statistical Analysis ─────────────────────────────────────────────────────
+statsmodels==0.14.2      # ADF/KPSS stationarity tests in notebooks
+
+# ─── Utilities ────────────────────────────────────────────────────────────────
+pytz==2024.1             # Timezone handling → is_market_open()
+
+# ─── Visualization (notebooks only) ───────────────────────────────────────────
+matplotlib==3.9.0
+seaborn==0.13.2

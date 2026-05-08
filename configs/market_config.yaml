@@ -1,0 +1,339 @@
+# ─── Active Market ────────────────────────────────────────────────────────────
+# Change ONLY this one line to switch markets
+active_market: india       # india | us | crypto
+
+# ─── Market Definitions ───────────────────────────────────────────────────────
+markets:
+
+  india:
+    name:      "Indian Market (NSE/BSE)"
+    timezone:  "Asia/Kolkata"
+    currency:  "INR"
+    open_utc:  "03:45"     # 09:15 IST
+    close_utc: "10:00"     # 15:30 IST
+    schedule:
+      pipeline_trigger_utc:  "10:30"   # 16:00 IST — 30 mins after close
+      training_trigger_utc:  "11:30"   # 17:00 IST — after pipeline
+      pre_market_utc:        "03:00"   # 08:30 IST — 45 mins before open
+      cache_flush_utc:       "03:15"   # 08:45 IST — before open
+      weekly_day:            "monday"
+      monthly_day:           "1"
+      quarterly_months:      "1,4,7,10"
+    symbols:
+      # Banking
+      - HDFCBANK.NS
+      - ICICIBANK.NS
+      - SBIN.NS
+      - AXISBANK.NS
+      - KOTAKBANK.NS
+      - INDUSINDBK.NS
+      - BANDHANBNK.NS
+      - IDFCFIRSTB.NS
+      - YESBANK.NS
+      - FEDERALBNK.NS
+      # Energy / PSU / Heavy Movers
+      - RELIANCE.NS
+      - ONGC.NS
+      - NTPC.NS
+      - POWERGRID.NS
+      - COALINDIA.NS
+      - IOC.NS
+      - BPCL.NS
+      - HPCL.NS
+      - GAIL.NS
+      - ADANIPOWER.NS
+      - ADANIENT.NS
+      - ADANIPORTS.NS
+      - TATAPOWER.NS
+      # Metals / Cyclicals
+      - TATASTEEL.NS
+      - JSWSTEEL.NS
+      - HINDALCO.NS
+      - JINDALSTEL.NS
+      - NMDC.NS
+      - SAIL.NS
+      - VEDL.NS
+      # Auto / Consumption
+      - TATAMOTORS.NS
+      - MARUTI.NS
+      - M&M.NS
+      - BAJAJ-AUTO.NS
+      - EICHERMOT.NS
+      - TVSMOTOR.NS
+      - HEROMOTOCO.NS
+      # IT
+      - TCS.NS
+      - INFY.NS
+      - WIPRO.NS
+      - HCLTECH.NS
+      - TECHM.NS
+      - LTIM.NS
+      - PERSISTENT.NS
+      - LTTS.NS
+      # Retail / Fintech
+      - ZOMATO.NS
+      - PAYTM.NS
+      - NYKAA.NS
+      - DMART.NS
+      - TITAN.NS
+      - BAJAJFINSV.NS
+      - BAJFINANCE.NS
+      # Pharma / Healthcare
+      - SUNPHARMA.NS
+      - DRREDDY.NS
+      - CIPLA.NS
+      - DIVISLAB.NS
+      - LUPIN.NS
+      - BIOCON.NS
+      - APOLLOHOSP.NS
+      # Other Liquid Large Caps
+      - ULTRACEMCO.NS
+      - GRASIM.NS
+      - SHREECEM.NS
+      - AMBUJACEM.NS
+      - ACC.NS
+      - LT.NS
+      - IRCTC.NS
+      - HAL.NS
+      - BEL.NS
+      - BHEL.NS
+      - RECLTD.NS
+      - PFC.NS
+      - SHRIRAMFIN.NS
+      - LIC.NS
+      - INDIGO.NS
+      - GMRINFRA.NS
+      - IRFC.NS
+      - IRB.NS
+      - SUZLON.NS
+      - VBL.NS
+      - COLPAL.NS
+      - DABUR.NS
+      - MARICO.NS
+      - HINDUNILVR.NS
+      - ITC.NS
+      - BRITANNIA.NS
+      - NESTLEIND.NS
+      # Indices
+      - ^NSEI
+      - ^BSESN
+
+  us:
+    name:      "US Market (NYSE/NASDAQ)"
+    timezone:  "America/New_York"
+    currency:  "USD"
+    open_utc:  "13:30"     # 09:30 EST
+    close_utc: "20:00"     # 16:00 EST
+    schedule:
+      pipeline_trigger_utc:  "20:30"   # 30 mins after close
+      training_trigger_utc:  "21:30"   # after pipeline
+      pre_market_utc:        "13:00"   # 30 mins before open
+      cache_flush_utc:       "13:15"   # before open
+      weekly_day:            "monday"
+      monthly_day:           "1"
+      quarterly_months:      "1,4,7,10"
+    symbols:
+      # Mega-cap Core
+      - AAPL
+      - MSFT
+      - NVDA
+      - AMZN
+      - TSLA
+      - META
+      - GOOGL
+      - GOOG
+      - BRK-B
+      - JPM
+      - BAC
+      - WFC
+      - C
+      - GS
+      - MS
+      # High-volume Tech / Growth
+      - AMD
+      - INTC
+      - AVGO
+      - ADBE
+      - CRM
+      - NFLX
+      - ORCL
+      - IBM
+      - NOW
+      - PLTR
+      - SNOW
+      - UBER
+      - ABNB
+      - PYPL
+      - SHOP
+      - SQ
+      - HOOD
+      - RBLX
+      - TWLO
+      - ZS
+      # Energy / Industrial
+      - XOM
+      - CVX
+      - COP
+      - SLB
+      - GE
+      - CAT
+      - BA
+      - LMT
+      - RTX
+      - NOC
+      - HON
+      - UPS
+      - F
+      - GM
+      - DE
+      # Healthcare / Pharma
+      - JNJ
+      - PFE
+      - MRK
+      - ABBV
+      - UNH
+      - LLY
+      - BMY
+      - TMO
+      - ABT
+      - ISRG
+      # ETFs
+      - SPY
+      - QQQ
+      - IWM
+      - DIA
+      - VTI
+      - VOO
+      - ARKK
+      - XLK
+      - XLF
+      - XLE
+      - XLV
+      - XLI
+      - XLY
+      - XLU
+      - VIXY
+      # Other High Volume
+      - TSN
+      - KO
+      - PEP
+      - MCD
+      - SBUX
+      - DIS
+      - NKE
+      - WMT
+      - COST
+      - TGT
+      - LOW
+      - HD
+      - CVS
+      - T
+      - VZ
+      - MO
+      - PM
+      - SPGI
+      - ICE
+      - CME
+      - NDAQ
+      - KHC
+      - EBAY
+      - BABA
+      - PINS
+      - SNAP
+      - DELL
+      - HPQ
+
+  crypto:
+    name:      "Crypto (24/7)"
+    timezone:  "UTC"
+    currency:  "USD"
+    open_utc:  "00:00"
+    close_utc: "23:59"
+    schedule:
+      pipeline_trigger_utc:  "00:00"   # midnight UTC daily
+      training_trigger_utc:  "01:00"   # after pipeline
+      pre_market_utc:        null      # no pre-market for crypto
+      cache_flush_utc:       "00:00"
+      weekly_day:            "monday"
+      monthly_day:           "1"
+      quarterly_months:      "1,4,7,10"
+    symbols:
+      # Tier 1
+      - BTC-USD
+      - ETH-USD
+      - USDT-USD
+      - USDC-USD
+      - BNB-USD
+      - SOL-USD
+      - XRP-USD
+      - DOGE-USD
+      # Large-cap Alts
+      - ADA-USD
+      - AVAX-USD
+      - DOT-USD
+      - LINK-USD
+      - LTC-USD
+      - BCH-USD
+      - TRX-USD
+      - TON-USD
+      - MATIC-USD
+      - SHIB-USD
+      - PEPE-USD
+      - NEAR-USD
+      - SUI-USD
+      - APT-USD
+      - ARB-USD
+      - OP-USD
+      - FIL-USD
+      - ICP-USD
+      - ATOM-USD
+      - ETC-USD
+      # DeFi / Infra
+      - UNI-USD
+      - AAVE-USD
+      - MKR-USD
+      - CRV-USD
+      - SUSHI-USD
+      - INJ-USD
+      - DYDX-USD
+      - GMX-USD
+      - LDO-USD
+      - RUNE-USD
+      - CAKE-USD
+      - 1INCH-USD
+      - BAL-USD
+      - SNX-USD
+      - COMP-USD
+      # Trending Alts
+      - GRT-USD
+      - RNDR-USD
+      - HBAR-USD
+      - ALGO-USD
+      - XLM-USD
+      - VET-USD
+      - FLOW-USD
+      - IMX-USD
+      - STX-USD
+      - FTM-USD
+      - KAS-USD
+      - MINA-USD
+      - AXS-USD
+      - SAND-USD
+      - MANA-USD
+      - CHZ-USD
+      - ENJ-USD
+      - HOT-USD
+      - ZIL-USD
+      - IOTA-USD
+      - QNT-USD
+      - BTT-USD
+      - WLD-USD
+      - PYTH-USD
+      - JUP-USD
+      - TIA-USD
+      - ARK-USD
+      - ORDI-USD
+      - BONK-USD
+      - FLOKI-USD
+      - WIF-USD
+      - LUNC-USD

@@ -1,0 +1,64 @@
+# ─── Pipeline Config ──────────────────────────────────────────────────────────
+# Symbols are now driven by configs/market_config.yaml
+# Change active_market there to switch symbol lists automatically
+
+fetch:
+  source:   yfinance
+  interval: 1d
+  periods:
+    today:    2y
+    weekly:   2y
+    monthly:  10y
+    quarterly: 10y
+    yearly:   20y
+  # symbols: loaded dynamically from market_config.yaml via get_symbols()
+
+processing:
+  cleaner:
+    remove_duplicates:    true
+    remove_ohlcv_errors:  true
+    min_rows:             5
+
+  missing_handler:
+    strategy:             ffill
+    max_consecutive_fill: 5
+    drop_threshold:       0.2
+
+  normalizer:
+    method:               robust     # switched from minmax to handle outliers
+    feature_range:        [0, 1]
+
+feature_engineering:
+  indicators:
+    sma_windows:          [10, 20, 50, 200]
+    ema_windows:          [12, 26]
+    rsi_period:           14
+    macd_fast:            12
+    macd_slow:            26
+    macd_signal:          9
+    bbands_period:        20
+    bbands_std:           2
+    atr_period:           14
+    volume_sma_window:    20
+
+  trend_features:
+    lag_periods:          [1, 2, 3, 5, 10]
+    return_periods:       [1, 5, 10, 20]
+
+  timeframe_features:
+    sequence_length:      20         # reduced from 60 for sharper monthly prediction
+    target_column:        close
+    label_column:         target
+
+dataset:
+  test_size:              0.2
+  val_size:               0.1
+  shuffle:                false     # never shuffle time-series data
+  save_format:            parquet
+
+paths:
+  raw:                    data/raw
+  processed:              data/processed
+  features:               data/features
+  datasets:               data/datasets
+  models:                 models/saved

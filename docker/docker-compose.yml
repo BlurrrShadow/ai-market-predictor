@@ -1,0 +1,190 @@
+version: "3.9"
+
+# ─── Shared environment variables ─────────────────────────────────────────────
+x-common-env: &common-env
+  ENVIRONMENT: ${ENVIRONMENT:-production}
+  LOG_LEVEL: ${LOG_LEVEL:-INFO}
+  SECRET_KEY: ${SECRET_KEY}
+  DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD:-password}@postgres:5432/market_predictor
+  REDIS_URL: redis://redis:6379/0
+  ALPHA_VANTAGE_KEY: ${ALPHA_VANTAGE_KEY:-}
+  POLYGON_API_KEY: ${POLYGON_API_KEY:-}
+  NEWS_API_KEY: ${NEWS_API_KEY:-}
+  PYTHONPATH: /app
+
+services:
+
+  # ─── PostgreSQL ─────────────────────────────────────────────────────────────
+  postgres:
+    image: postgres:16-alpine
+    container_name: market_predictor_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-password}
+      POSTGRES_DB: market_predictor
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - market_net
+
+  # ─── Redis ──────────────────────────────────────────────────────────────────
+  redis:
+    image: redis:7-alpine
+    container_name: market_predictor_redis
+    restart: unless-stopped
+    command: redis-server --appendonly yes --maxmemory 512mb --maxmemory-policy allkeys-lru
+    volumes:
+      - redis_data:/data
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - market_net
+
+  # ─── API ────────────────────────────────────────────────────────────────────
+  app:
+    build:
+      context: ..                        # root of project
+      dockerfile: docker/app/Dockerfile
+    container_name: market_predictor_app
+    restart: unless-stopped
+    environment:
+      <<: *common-env
+    env_file:
+      - ../.env
+    ports:
+      - "8000:8000"
+    volumes:
+      - ../models/saved:/app/models/saved   # persist trained models
+      - ../data:/app/data                   # persist market data
+      - ../logs:/app/logs                   # persist logs
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      start_period: 15s
+      retries: 3
+    networks:
+      - market_net
+
+  # ─── Celery Worker ──────────────────────────────────────────────────────────
+  worker:
+    build:
+      context: ..
+      dockerfile: docker/worker/Dockerfile
+    container_name: market_predictor_worker
+    restart: unless-stopped
+    environment:
+      <<: *common-env
+      CELERY_WORKER_CONCURRENCY: 4
+    env_file:
+      - ../.env
+    volumes:
+      - ../models/saved:/app/models/saved   # share models with app
+      - ../data:/app/data                   # share data with app
+      - ../logs:/app/logs
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - market_net
+
+  # ─── Celery Beat (Scheduler) ────────────────────────────────────────────────
+  scheduler:
+    build:
+      context: ..
+      dockerfile: docker/worker/Dockerfile
+    container_name: market_predictor_scheduler
+    restart: unless-stopped
+    environment:
+      <<: *common-env
+    env_file:
+      - ../.env
+    volumes:
+      - ../models/saved:/app/models/saved
+      - ../data:/app/data
+      - ../logs:/app/logs
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    command: >
+      celery -A workers.scheduler beat
+      --loglevel=info
+    networks:
+      - market_net
+
+  # ─── Flower (Celery Dashboard) ──────────────────────────────────────────────
+  flower:
+    build:
+      context: ..
+      dockerfile: docker/worker/Dockerfile
+    container_name: market_predictor_flower
+    restart: unless-stopped
+    environment:
+      <<: *common-env
+      FLOWER_PORT: 5555
+    env_file:
+      - ../.env
+    ports:
+      - "5555:5555"
+    depends_on:
+      - redis
+      - worker
+    command: >
+      celery -A workers.pipeline_worker flower
+      --port=5555
+      --broker=redis://redis:6379/0
+    networks:
+      - market_net
+
+  # ─── pgAdmin (DB GUI — dev only) ────────────────────────────────────────────
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: market_predictor_pgadmin
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@admin.com
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD:-admin}
+    ports:
+      - "5050:80"
+    depends_on:
+      - postgres
+    profiles:
+      - dev                                 # only starts with: docker-compose --profile dev up
+    networks:
+      - market_net
+
+
+# ─── Volumes ──────────────────────────────────────────────────────────────────
+volumes:
+  postgres_data:
+    driver: local
+  redis_data:
+    driver: local
+
+
+# ─── Network ──────────────────────────────────────────────────────────────────
+networks:
+  market_net:
+    driver: bridge
