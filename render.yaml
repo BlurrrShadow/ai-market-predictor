@@ -2,6 +2,7 @@ services:
   - type: web
     name: predox-market-ai
     env: docker
+    plan: free
     region: oregon
     envVars:
       - key: ENVIRONMENT
