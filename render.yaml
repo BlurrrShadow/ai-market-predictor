@@ -2,7 +2,6 @@ services:
   - type: web
     name: predox-market-ai
     env: docker
-    dockerfilePath: ./Dockerfile.free
     region: oregon
     envVars:
       - key: ENVIRONMENT
